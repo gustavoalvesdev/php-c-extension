@@ -1,0 +1,9 @@
+-include php-c-extension.dep
+php-c-extension.lo: /mnt/c/Users/Gustavo/my_extension/php-c-extension.c
+	$(LIBTOOL) --tag=CC --mode=compile $(CC) -I. -I/mnt/c/Users/Gustavo/my_extension $(COMMON_FLAGS) $(CFLAGS_CLEAN) $(EXTRA_CFLAGS)   -DZEND_COMPILE_DL_EXT=1 -c /mnt/c/Users/Gustavo/my_extension/php-c-extension.c -o php-c-extension.lo  -MMD -MF php-c-extension.dep -MT php-c-extension.lo
+$(phplibdir)/my_extension.la: ./my_extension.la
+	$(LIBTOOL) --tag=CC --mode=install cp ./my_extension.la $(phplibdir)
+
+./my_extension.la: $(shared_objects_my_extension) $(MY_EXTENSION_SHARED_DEPENDENCIES)
+	$(LIBTOOL) --tag=CC --mode=link $(CC) -shared $(COMMON_FLAGS) $(CFLAGS_CLEAN) $(EXTRA_CFLAGS) $(LDFLAGS)  -o $@ -export-dynamic -avoid-version -prefer-pic -module -rpath $(phplibdir) $(EXTRA_LDFLAGS) $(shared_objects_my_extension) $(MY_EXTENSION_SHARED_LIBADD)
+

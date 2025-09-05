@@ -1,0 +1,12 @@
+# Arquivos e pastas geradas pelo phpize/make
+*.lo
+*.o
+*.so
+*.a
+*.dep
+*.tmp
+.libs/
+modules/
+Makefile
+config.cache
+config.log
